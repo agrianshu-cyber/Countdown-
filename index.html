@@ -44,6 +44,7 @@
       position: relative;
     }
 
+    /* Corner Botanical SVG Florals */
     .floral-corner {
       position: fixed;
       pointer-events: none;
@@ -68,6 +69,7 @@
       50% { transform: rotate(2.5deg) scale(1.02); }
     }
 
+    /* Falling Interactive Sakura Petals */
     .petal {
       position: fixed;
       top: -30px;
@@ -83,11 +85,18 @@
     }
 
     @keyframes fall {
-      0% { transform: translateY(0) rotate(0deg) translateX(0); }
-      50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
-      100% { transform: translateY(105vh) rotate(360deg) translateX(-15px); }
+      0% {
+        transform: translateY(0) rotate(0deg) translateX(0);
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(25px);
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(-15px);
+      }
     }
 
+    /* Main Scrapbook Card */
     .container {
       position: relative;
       z-index: 5;
@@ -104,6 +113,7 @@
         0 4px 12px rgba(163, 78, 104, 0.06);
     }
 
+    /* Floating Handwritten Nickname Tags */
     .tag {
       position: absolute;
       font-family: 'Caveat', cursive;
@@ -123,6 +133,7 @@
     .tag-calm { top: -14px; right: 22px; transform: rotate(6deg); }
     .tag-goat { bottom: -14px; left: 26px; transform: rotate(-4deg); }
 
+    /* Hand-drawn Crown SVG */
     .crown-wrap {
       display: inline-flex;
       flex-direction: column;
@@ -172,6 +183,7 @@
       padding: 0 8px;
     }
 
+    /* Countdown Grid */
     .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -210,6 +222,7 @@
       display: block;
     }
 
+    /* Single Cute Caption Pill */
     .cute-caption {
       display: inline-block;
       background: #fff7f9;
@@ -222,6 +235,7 @@
       margin-bottom: 16px;
     }
 
+    /* Date Stamp */
     .date-stamp-wrap {
       display: block;
     }
@@ -234,6 +248,7 @@
       padding: 0 8px 2px;
     }
 
+    /* Launch Button (appears at 00:00:00) */
     .launch-btn {
       display: none;
       width: 100%;
@@ -253,6 +268,7 @@
       50% { transform: scale(1.03); }
     }
 
+    /* Floating Heart Burst on Petal Click */
     .burst-heart {
       position: fixed;
       pointer-events: none;
@@ -268,6 +284,7 @@
 </head>
 <body>
 
+  <!-- Top-Right Cherry Blossom Branch Illustration -->
   <svg class="floral-corner floral-top-right" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M220 20 C160 45, 110 80, 55 120" stroke="#9e6272" stroke-width="3" stroke-linecap="round"/>
     <path d="M145 62 C125 40, 105 32, 85 28" stroke="#9e6272" stroke-width="2" stroke-linecap="round"/>
@@ -297,6 +314,7 @@
     </g>
   </svg>
 
+  <!-- Bottom-Left Pink Lily & Ribbon Illustration -->
   <svg class="floral-corner floral-bottom-left" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
     <ellipse cx="75" cy="165" rx="26" ry="58" transform="rotate(-35 75 165)" fill="#f7c2d0"/>
     <ellipse cx="105" cy="185" rx="24" ry="55" transform="rotate(15 105 185)" fill="#f2a7bc"/>
@@ -307,10 +325,12 @@
   </svg>
 
   <main class="container">
+    <!-- Floating Badges -->
     <span class="tag tag-bbg">“heyoo bbg”</span>
     <span class="tag tag-calm">“calm down”</span>
     <span class="tag tag-goat">“goat”</span>
 
+    <!-- Hand-drawn Crown -->
     <div class="crown-wrap">
       <svg class="crown-svg" viewBox="0 0 64 40">
         <path d="M8 32 L4 12 L20 22 L32 8 L44 22 L60 12 L56 32 Z" />
@@ -326,6 +346,7 @@
       have some patience you will see the surprise soon enough
     </p>
 
+    <!-- Live Timer -->
     <div class="countdown-grid">
       <div class="time-card">
         <span class="time-num" id="days">00</span>
@@ -348,9 +369,10 @@
     <div class="cute-caption">🎀 countdown for the prettiest gurly ka bday</div>
 
     <div class="date-stamp-wrap">
-      <div class="date-stamp">1 December • 8:50 AM</div>
+      <div class="date-stamp">2 December • 12:00 AM</div>
     </div>
 
+    <!-- Auto-Launch Backup Button -->
     <a href="https://happybirthdaybbg-tau.vercel.app/" class="launch-btn" id="launch-btn">
       Enter Your Birthday Surprise 💌
     </a>
@@ -358,7 +380,8 @@
 
   <script>
     const MAIN_SITE_URL = "https://happybirthdaybbg-tau.vercel.app/";
-    const UNLOCK_TIMESTAMP = new Date("2026-12-01T08:50:00+05:30").getTime();
+    // December 2, 2026 at 12:00:00 AM IST (+05:30)
+    const UNLOCK_TIMESTAMP = new Date("2026-12-02T00:00:00+05:30").getTime();
 
     function spawnHearts(e) {
       const icons = ["♡", "🎀", "🌸", "✨", "💕"];
@@ -398,6 +421,7 @@
     setInterval(createPetal, 950);
     for (let i = 0; i < 7; i++) setTimeout(createPetal, i * 300);
 
+    // Countdown & Auto-Redirect Logic
     function updateTimer() {
       const now = Date.now();
       const diff = UNLOCK_TIMESTAMP - now;
